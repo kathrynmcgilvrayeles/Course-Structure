@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced AI for L&amp;D Professionals | Course Structure</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration with ELES Brand Colours -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            eles: {
+              navy: '#1f2a52',
+              teal: '#00bec7',
+              tealDark: '#008c94',
+              ice: '#d2f0f0',
+              slate: '#abb5bf',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body id="page-body" class="bg-white font-sans text-eles-navy antialiased selection:bg-eles-ice selection:text-eles-navy m-0 p-0">
+
+  <!-- Main Module Wrapper (Flush edge-to-edge inside Coassemble iframe; framed card when opened in full tab) -->
+  <main id="main-wrapper" class="w-full bg-white overflow-hidden">
+
+    <!-- Deep Navy Hero Banner (Compact vertical height to reduce scrolling in Coassemble's 16:9 embed box) -->
+    <header class="relative bg-eles-navy text-white px-5 sm:px-8 pt-5 pb-5 text-center">
+
+      <!-- Subtle Full Screen / Open Tab Button in Top Right -->
+      <div class="flex justify-end mb-1.5 sm:mb-0 sm:absolute sm:top-3.5 sm:right-4">
+        <button
+          id="btn-fullscreen"
+          type="button"
+          onclick="openFullView()"
+          title="Open in full screen or new tab"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-eles-ice text-xs font-medium transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
+          <span id="fullscreen-label">Full Screen</span>
+        </button>
+      </div>
+
+      <!-- Course Eyebrow Pill -->
+      <div class="inline-block px-3.5 py-0.5 rounded-full border border-eles-teal/40 bg-white/5 text-eles-ice text-[11px] font-semibold uppercase tracking-widest mb-2">
+        Advanced AI for L&amp;D Professionals
+      </div>
+
+      <!-- Hero Heading & Subtitle -->
+      <h1 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight mb-1.5">
+        Your Two-Week Course Structure
+      </h1>
+      <p class="text-xs sm:text-sm text-eles-ice/90 max-w-xl mx-auto leading-relaxed">
+        Two 4-hour live sessions + weekly coursework &bull; Copilot, ChatGPT, Claude and Gemini
+      </p>
+
+      <!-- Three Clean Pathway Tabs (Reduces vertical scrolling) -->
+      <nav class="mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5" aria-label="Course structure tabs">
+        <button
+          id="tab-week1"
+          type="button"
+          onclick="switchTab('week1')"
+          aria-selected="true"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all shadow-sm bg-eles-ice text-eles-navy"
+        >
+          <svg class="w-4 h-4 text-eles-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          Week 1: Strategy &amp; Agents
+        </button>
+
+        <button
+          id="tab-week2"
+          type="button"
+          onclick="switchTab('week2')"
+          aria-selected="false"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all shadow-sm bg-eles-teal/85 hover:bg-eles-teal text-eles-navy"
+        >
+          <svg class="w-4 h-4 text-eles-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          Week 2: Data &amp; Workflows
+        </button>
+
+        <button
+          id="tab-land"
+          type="button"
+          onclick="switchTab('land')"
+          aria-selected="false"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all border border-eles-ice/45 text-eles-ice hover:bg-white/10"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+          Where You'll Land
+        </button>
+      </nav>
+    </header>
+
+    <!-- Content Body (Shows one compact tab at a time to minimise scrolling) -->
+    <div class="p-4 sm:p-6 bg-white">
+
+      <div id="weeks-grid">
+
+        <!-- TAB 1: WEEK 1 CARD -->
+        <section
+          id="panel-week1"
+          aria-labelledby="heading-week1"
+          class="rounded-xl border border-eles-slate/50 overflow-hidden bg-white shadow-sm flex flex-col justify-between"
+        >
+          <div>
+            <!-- Soft Ice-Teal Card Header Strip -->
+            <div class="bg-eles-ice/65 border-b border-eles-slate/30 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <!-- Clean Deep Navy Hexagon Emblem -->
+                <div class="relative w-10 h-10 flex-shrink-0 flex items-center justify-center">
+                  <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <polygon points="24,2 44,13 44,35 24,46 4,35 4,13" fill="#1f2a52" />
+                  </svg>
+                  <span class="absolute text-xs font-extrabold text-white">W1</span>
+                </div>
+                <div>
+                  <h2 id="heading-week1" class="text-lg sm:text-xl font-bold text-eles-navy leading-snug">
+                    Week 1: Strategic and Ethical Integration
+                  </h2>
+                </div>
+              </div>
+
+              <span class="inline-flex items-center gap-1.5 bg-white border border-eles-teal/40 text-eles-navy text-xs font-semibold px-3 py-1 rounded-full">
+                <svg class="w-3.5 h-3.5 text-eles-tealDark flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                4-hour live session + up to 1 hour of coursework
+              </span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 sm:p-6">
+              <p class="text-sm sm:text-base text-eles-navy/90 leading-relaxed mb-5">
+                How many times have you opened a chat window and started from scratch again? This week we fix that. You'll design your own AI Agents and Skills that work within clear guardrails and fit your organisation's governance and risk requirements. Context is king, so everything you build is shaped around your real work, not a generic demo.
+              </p>
+
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-eles-tealDark mb-3">
+                What you'll walk away with
+              </h3>
+
+              <ul class="space-y-2.5">
+                <li class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-eles-teal flex-shrink-0 mt-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" />
+                  </svg>
+                  <span class="text-sm sm:text-base text-eles-navy/90 leading-relaxed">
+                    <strong class="font-semibold text-eles-navy">Critical and systems thinking tools</strong> to get real value from AI, not generic output
+                  </span>
+                </li>
+
+                <li class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-eles-teal flex-shrink-0 mt-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" />
+                  </svg>
+                  <span class="text-sm sm:text-base text-eles-navy/90 leading-relaxed">
+                    <strong class="font-semibold text-eles-navy">Your own AI Agents and Skills,</strong> built for your business and designed to use tokens efficiently
+                  </span>
+                </li>
+
+                <li class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-eles-teal flex-shrink-0 mt-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" />
+                  </svg>
+                  <span class="text-sm sm:text-base text-eles-navy/90 leading-relaxed">
+                    <strong class="font-semibold text-eles-navy">Ethical governance and risk guardrails</strong> built into your everyday L&amp;D practice
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Next Tab Prompt Footer -->
+          <div class="px-5 py-3 bg-slate-50 border-t border-eles-slate/30 flex justify-end">
+            <button
+              type="button"
+              onclick="switchTab('week2')"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-eles-navy hover:text-eles-tealDark transition-colors"
+            >
+              Next: Week 2 &mdash; Data, Analytics &amp; Workflows
+              <svg class="w-4 h-4 text-eles-tealDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- TAB 2: WEEK 2 CARD -->
+        <section
+          id="panel-week2"
+          aria-labelledby="heading-week2"
+          class="hidden rounded-xl border border-eles-slate/50 overflow-hidden bg-white shadow-sm flex flex-col justify-between"
+        >
+          <div>
+            <!-- Soft Ice-Teal Card Header Strip -->
+            <div class="bg-eles-ice/65 border-b border-eles-slate/30 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <!-- Clean Bright Teal Hexagon Emblem -->
+                <div class="relative w-10 h-10 flex-shrink-0 flex items-center justify-center">
+                  <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <polygon points="24,2 44,13 44,35 24,46 4,35 4,13" fill="#00bec7" />
+                  </svg>
+                  <span class="absolute text-xs font-extrabold text-eles-navy">W2</span>
+                </div>
+                <div>
+                  <h2 id="heading-week2" class="text-lg sm:text-xl font-bold text-eles-navy leading-snug">
+                    Week 2: Data, Analytics and Agentic Workflows
+                  </h2>
+                </div>
+              </div>
+
+              <span class="inline-flex items-center gap-1.5 bg-white border border-eles-teal/40 text-eles-navy text-xs font-semibold px-3 py-1 rounded-full">
+                <svg class="w-3.5 h-3.5 text-eles-tealDark flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                4-hour live session + up to 1 hour of coursework
+              </span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 sm:p-6">
+              <p class="text-sm sm:text-base text-eles-navy/90 leading-relaxed mb-5">
+                This is the week people get excited about! You'll use AI to dig into your learning data, find what's really behind performance issues and show your stakeholders the return on investment. Then you'll build interactive HTML learning objects and dashboards, and turn a clunky process into an agentic workflow. Along the way, mental models and Socratic thought-partner simulations will keep your thinking sharp. AI supports your judgement. It doesn't replace it.
+              </p>
+
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-eles-tealDark mb-3">
+                What you'll walk away with
+              </h3>
+
+              <ul class="space-y-2.5">
+                <li class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-eles-teal flex-shrink-0 mt-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" />
+                  </svg>
+                  <span class="text-sm sm:text-base text-eles-navy/90 leading-relaxed">
+                    <strong class="font-semibold text-eles-navy">Confidence analysing qualitative and quantitative learning data</strong> to find root performance issues and peak learning periods
+                  </span>
+                </li>
+
+                <li class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-eles-teal flex-shrink-0 mt-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" />
+                  </svg>
+                  <span class="text-sm sm:text-base text-eles-navy/90 leading-relaxed">
+                    <strong class="font-semibold text-eles-navy">Practical ways to measure and show clear business ROI</strong> to decision-makers
+                  </span>
+                </li>
+
+                <li class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-eles-teal flex-shrink-0 mt-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" />
+                  </svg>
+                  <span class="text-sm sm:text-base text-eles-navy/90 leading-relaxed">
+                    <strong class="font-semibold text-eles-navy">Working prototypes of interactive HTML learning objects and dashboards</strong> (think timelines and flipcards) that personalise the learner journey
+                  </span>
+                </li>
+
+                <li class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-eles-teal flex-shrink-0 mt-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" />
+                  </svg>
+                  <span class="text-sm sm:text-base text-eles-navy/90 leading-relaxed">
+                    <strong class="font-semibold text-eles-navy">A redesigned process</strong> you can put to work as an agentic workflow
+                  </span>
+                </li>
+
+                <li class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-eles-teal flex-shrink-0 mt-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" />
+                  </svg>
+                  <span class="text-sm sm:text-base text-eles-navy/90 leading-relaxed">
+                    <strong class="font-semibold text-eles-navy">A ready-to-use stakeholder pitch</strong> for an AI-powered solution to a real pain point in your organisation
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Previous / Next Tab Footer -->
+          <div class="px-5 py-3 bg-slate-50 border-t border-eles-slate/30 flex items-center justify-between">
+            <button
+              type="button"
+              onclick="switchTab('week1')"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-eles-navy hover:text-eles-tealDark transition-colors"
+            >
+              <svg class="w-4 h-4 text-eles-tealDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5" />
+                <path d="m12 19-7-7 7-7" />
+              </svg>
+              Back to Week 1
+            </button>
+
+            <button
+              type="button"
+              onclick="switchTab('land')"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-eles-navy hover:text-eles-tealDark transition-colors"
+            >
+              Next: Where You'll Land
+              <svg class="w-4 h-4 text-eles-tealDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- TAB 3: WHERE YOU'LL LAND CARD -->
+        <section
+          id="panel-land"
+          aria-labelledby="heading-land"
+          class="hidden rounded-xl border border-eles-slate/50 overflow-hidden bg-white shadow-sm flex flex-col justify-between"
+        >
+          <div>
+            <!-- Soft Ice-Teal Card Header Strip -->
+            <div class="bg-eles-ice/65 border-b border-eles-slate/30 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <!-- Deep Navy & Teal Outcome Hexagon Emblem -->
+                <div class="relative w-10 h-10 flex-shrink-0 flex items-center justify-center">
+                  <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <polygon points="24,2 44,13 44,35 24,46 4,35 4,13" fill="#1f2a52" />
+                  </svg>
+                  <svg class="absolute w-4 h-4 text-eles-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 id="heading-land" class="text-lg sm:text-xl font-bold text-eles-navy leading-snug">
+                    Where You'll Land
+                  </h2>
+                </div>
+              </div>
+
+              <span class="inline-flex items-center gap-1.5 bg-white border border-eles-teal/40 text-eles-navy text-xs font-semibold px-3 py-1 rounded-full">
+                Human-in-the-lead AI practice
+              </span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 sm:p-6 space-y-4">
+              <p class="text-sm sm:text-base text-eles-navy/90 leading-relaxed">
+                Over the two weeks, you'll build practical skills and a strategic toolkit to help you lead AI-enabled learning in your own context.
+              </p>
+
+              <!-- Highlighted Action Callout -->
+              <div class="rounded-xl bg-eles-ice/55 border border-eles-teal/40 border-l-4 border-l-eles-navy p-4 sm:p-5 flex items-start gap-3.5">
+                <svg class="w-5 h-5 text-eles-tealDark flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" />
+                </svg>
+                <p class="text-sm sm:text-base font-semibold text-eles-navy leading-relaxed">
+                  Bring a real workplace challenge with you, so you can apply what you learn straight away.
+                </p>
+              </div>
+
+              <!-- Quick 3-Pillar Outcome Strip -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div class="rounded-lg border border-eles-slate/40 bg-slate-50/70 p-3.5">
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-eles-tealDark mb-1">Strategic</p>
+                  <p class="text-xs sm:text-sm text-eles-navy/90">Custom AI Agents and Skills built inside safe governance guardrails.</p>
+                </div>
+                <div class="rounded-lg border border-eles-slate/40 bg-slate-50/70 p-3.5">
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-eles-tealDark mb-1">Practical</p>
+                  <p class="text-xs sm:text-sm text-eles-navy/90">Interactive HTML prototypes, data insights and agentic workflows.</p>
+                </div>
+                <div class="rounded-lg border border-eles-slate/40 bg-slate-50/70 p-3.5">
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-eles-tealDark mb-1">Measurable</p>
+                  <p class="text-xs sm:text-sm text-eles-navy/90">A stakeholder-ready pitch backed by clear business ROI.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Back Footer -->
+          <div class="px-5 py-3 bg-slate-50 border-t border-eles-slate/30 flex items-center justify-between">
+            <button
+              type="button"
+              onclick="switchTab('week2')"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-eles-navy hover:text-eles-tealDark transition-colors"
+            >
+              <svg class="w-4 h-4 text-eles-tealDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5" />
+                <path d="m12 19-7-7 7-7" />
+              </svg>
+              Back to Week 2
+            </button>
+
+            <button
+              type="button"
+              onclick="switchTab('week1')"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-eles-tealDark hover:text-eles-navy transition-colors"
+            >
+              Back to Week 1
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Subtle ELES Footer -->
+      <footer class="pt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-eles-navy/60">
+        <span>eLearning Educational Solutions (ELES) &bull; Facilitated by Kathryn McGilvray</span>
+        <span>Human-in-the-lead AI practice</span>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Tab Switching, Auto-Framing & Resize Messaging Script -->
+  <script>
+    /**
+     * Switches between Week 1, Week 2, and Where You'll Land tabs
+     * @param {'week1' | 'week2' | 'land'} tab
+     */
+    function switchTab(tab) {
+      try {
+        const panels = {
+          week1: document.getElementById('panel-week1'),
+          week2: document.getElementById('panel-week2'),
+          land: document.getElementById('panel-land')
+        };
+
+        const buttons = {
+          week1: document.getElementById('tab-week1'),
+          week2: document.getElementById('tab-week2'),
+          land: document.getElementById('tab-land')
+        };
+
+        const activePill = 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all shadow-sm bg-eles-ice text-eles-navy';
+        const tealPill = 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all shadow-sm bg-eles-teal/85 hover:bg-eles-teal text-eles-navy';
+        const outlinePill = 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all border border-eles-ice/45 text-eles-ice hover:bg-white/10';
+
+        Object.keys(panels).forEach((key) => {
+          if (key === tab) {
+            panels[key].classList.remove('hidden');
+            buttons[key].className = activePill;
+            buttons[key].setAttribute('aria-selected', 'true');
+          } else {
+            panels[key].classList.add('hidden');
+            buttons[key].className = key === 'week2' && tab === 'week1' ? tealPill : outlinePill;
+            buttons[key].setAttribute('aria-selected', 'false');
+          }
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        notifyParentHeight();
+      } catch (err) {
+        console.error('Error switching tab:', err);
+      }
+    }
+
+    /**
+     * Sends standard oEmbed / Iframely resize messages in case the host LMS listens for height updates
+     */
+    function notifyParentHeight() {
+      try {
+        if (window.parent && window.parent !== window) {
+          const height = document.documentElement.scrollHeight;
+          window.parent.postMessage(JSON.stringify({ context: 'iframe.resize', height: height }), '*');
+          window.parent.postMessage({ context: 'iframe.resize', height: height }, '*');
+        }
+      } catch (err) {
+        // Ignore cross-origin frame restrictions
+      }
+    }
+
+    /**
+     * Adapts outer card styling automatically:
+     * - Flush edge-to-edge when embedded inside Coassemble's rounded iframe
+     * - Framed card with breathing room when opened directly in a full browser tab
+     */
+    function applyFramingMode() {
+      try {
+        const isEmbedded = window.self !== window.top;
+        const body = document.getElementById('page-body');
+        const main = document.getElementById('main-wrapper');
+
+        if (!isEmbedded) {
+          body.className = 'bg-slate-100/80 font-sans text-eles-navy antialiased selection:bg-eles-ice selection:text-eles-navy p-3 sm:p-6';
+          main.className = 'max-w-4xl mx-auto bg-white rounded-2xl shadow-md border border-eles-slate/40 overflow-hidden';
+        }
+      } catch (err) {
+        // Cross-origin access means we are embedded inside an iframe; keep flush layout
+      }
+    }
+
+    /**
+     * Expands to browser full screen or opens the hosted GitHub Pages link in a new tab
+     * if Coassemble's iframe blocks native fullscreen
+     */
+    function openFullView() {
+      try {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {
+              if (window.location.href && window.location.href.startsWith('http')) {
+                window.open(window.location.href, '_blank', 'noopener,noreferrer');
+              }
+            });
+          } else if (window.location.href && window.location.href.startsWith('http')) {
+            window.open(window.location.href, '_blank', 'noopener,noreferrer');
+          }
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      } catch (err) {
+        if (window.location.href && window.location.href.startsWith('http')) {
+          window.open(window.location.href, '_blank', 'noopener,noreferrer');
+        }
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const label = document.getElementById('fullscreen-label');
+      if (label) {
+        label.textContent = document.fullscreenElement ? 'Exit Full Screen' : 'Full Screen';
+      }
+    });
+
+    window.addEventListener('load', () => {
+      applyFramingMode();
+      notifyParentHeight();
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(notifyParentHeight).observe(document.body);
+      }
+    });
+  </script>
+</body>
+</html>
